@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#282d38"/>
+      <stop offset="100%" stop-color="#13161d"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dce3ef"/>
+      <stop offset="100%" stop-color="#8b95a8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded square app icon background -->
+  <rect x="12" y="12" width="232" height="232" rx="48" fill="url(#bg)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="3"/>
+
+  <!-- Curved G923-style symmetric RPM rev LEDs (Green -> Yellow -> Red -> Blue <- Red <- Yellow <- Green) -->
+  <g stroke-width="2.6">
+    <circle cx="67"  cy="64" r="7.5" fill="#1d3a2c" stroke="#2ecc71"/>
+    <circle cx="86"  cy="54" r="7.5" fill="#3b3419" stroke="#f1c40f"/>
+    <circle cx="107" cy="48" r="7.5" fill="#3d1e1e" stroke="#e74c3c"/>
+    <circle cx="128" cy="46" r="7.5" fill="#1b2f42" stroke="#3498db"/>
+    <circle cx="149" cy="48" r="7.5" fill="#3d1e1e" stroke="#e74c3c"/>
+    <circle cx="170" cy="54" r="7.5" fill="#3b3419" stroke="#f1c40f"/>
+    <circle cx="189" cy="64" r="7.5" fill="#1d3a2c" stroke="#2ecc71"/>
+  </g>
+
+  <!-- Diagonal "OFF" slash across the rev-light arc -->
+  <line x1="54" y1="74" x2="202" y2="34" stroke="#181b23" stroke-width="13" stroke-linecap="round"/>
+  <line x1="54" y1="74" x2="202" y2="34" stroke="#ff5252" stroke-width="6.5" stroke-linecap="round"/>
+
+  <!-- Steering wheel -->
+  <g transform="translate(128, 158)">
+    <!-- 3 Spokes -->
+    <line x1="-58" y1="-4" x2="58" y2="-4" stroke="#8b95a8" stroke-width="15" stroke-linecap="round"/>
+    <line x1="0" y1="4" x2="0" y2="60" stroke="#8b95a8" stroke-width="15" stroke-linecap="round"/>
+    <!-- Wheel rim -->
+    <circle cx="0" cy="0" r="66" fill="none" stroke="url(#rim)" stroke-width="17"/>
+    <circle cx="0" cy="0" r="66" fill="none" stroke="#2d3340" stroke-width="8"/>
+    <!-- Center hub -->
+    <circle cx="0" cy="0" r="19" fill="#232833" stroke="#cfd8e6" stroke-width="4"/>
+  </g>
+</svg>

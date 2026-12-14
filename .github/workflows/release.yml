@@ -1,0 +1,39 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Build LogitechWheelRevLedsOff.exe
+        shell: bash
+        run: |
+          gcc --version
+          windres app.rc -O coff -o app.res
+          gcc -O2 -Wall -Wextra -s -mwindows logitech_wheel_rev_leds_off.c app.res -o LogitechWheelRevLedsOff.exe -lhid -lsetupapi
+          ls -lh LogitechWheelRevLedsOff.exe
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: LogitechWheelRevLedsOff
+          path: LogitechWheelRevLedsOff.exe
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v3
+        with:
+          files: LogitechWheelRevLedsOff.exe
+          generate_release_notes: true
